@@ -1,65 +1,84 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-@theme {
-  --color-surface: #fbf9f9;
-  --color-surface-dim: #dbdad9;
-  --color-surface-bright: #fbf9f9;
-  --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f5f3f3;
-  --color-surface-container: #efeded;
-  --color-surface-container-high: #e9e8e7;
-  --color-surface-container-highest: #e3e2e2;
+@custom-variant dark (&:is(.dark *));
 
-  --color-on-surface: #1b1c1c;
-  --color-on-surface-variant: #444748;
-  --color-inverse-surface: #303031;
-  --color-inverse-on-surface: #f2f0f0;
-
-  --color-outline: #747878;
-  --color-outline-variant: #c4c7c7;
-
-  --color-primary: #111111;
-  --color-on-primary: #ffffff;
-  --color-primary-container: #262626;
-  --color-on-primary-container: #8e8d8c;
-
-  --color-secondary: #416900;
-  --color-on-secondary: #ffffff;
-  --color-secondary-container: #acf847;
-  --color-on-secondary-container: #457000;
-
-  --color-tertiary: #131111;
-  --color-on-tertiary: #ffffff;
-
-  --color-error: #ba1a1a;
-  --color-on-error: #ffffff;
-  --color-error-container: #ffdad6;
-  --color-on-error-container: #93000a;
-
-  --color-background: #fbf9f9;
-  --color-on-background: #1b1c1c;
-
-  /* ---------- Typography ---------- */
+@theme inline {
+  --font-heading: var(--font-sans);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-
-  /* ---------- Radius---------- */
-  --radius-sm: 0.25rem;
-  --radius-DEFAULT: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
-  --radius-full: 9999px;
-
-  /* ---------- Spacing (8px grid) ---------- */
-  --spacing-xs: 4px;
-  --spacing-sm: 8px;
-  --spacing-md: 16px;
-  --spacing-lg: 24px;
-  --spacing-xl: 32px;
-  --spacing-2xl: 48px;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
 }
 
-body {
-  background-color: var(--color-background);
-  color: var(--color-on-background);
+:root {
+  --background: #fbf9f9;
+  --foreground: #1b1c1c;
+  --card: #ffffff;
+  --card-foreground: #1b1c1c;
+  --popover: #ffffff;
+  --popover-foreground: #1b1c1c;
+  --primary: #111111;
+  --primary-foreground: #ffffff;
+  --secondary: #acf847;
+  --secondary-foreground: #457000;
+  --muted: #f5f3f3;
+  --muted-foreground: #444748;
+  --accent: #efeded;
+  --accent-foreground: #1b1c1c;
+  --destructive: #ba1a1a;
+  --border: #c4c7c7;
+  --input: #c4c7c7;
+  --ring: #111111;
+  --radius: 0.5rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1b1c1c;
+  --sidebar-primary: #111111;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #efeded;
+  --sidebar-accent-foreground: #1b1c1c;
+  --sidebar-border: #c4c7c7;
+  --sidebar-ring: #111111;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
 }

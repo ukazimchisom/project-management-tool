@@ -1,11 +1,7 @@
 export default function Home() {
   return (
-    <main className="p-lg">
-      <h1 className="text-4xl font-bold text-primary">TaskForge</h1>
-      <p className="text-on-surface-variant mt-sm">Testing design.</p>
-      <button className="mt-md bg-secondary-container text-on-secondary-container px-md py-sm rounded-lg">
-        Lime Button
-      </button>
+    <main className="min-h-screen flex items-center justify-center">
+      <h1 className="text-2xl font-semibold text-foreground">TaskForge</h1>
     </main>
   );
 }
