@@ -50,3 +50,64 @@ export async function createProject(formData: {
   revalidatePath("/projects");
   return { success: true };
 }
+
+export async function updateProject(
+  projectId: string,
+  formData: { name: string; description?: string; color: string },
+) {
+  const parsed = createProjectSchema.safeParse(formData);
+
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Invalid project data" };
+  }
+
+  const supabase = await createClient();
+
+  const { error } = await supabase
+    .from("projects")
+    .update({
+      name: parsed.data.name,
+      description: parsed.data.description || null,
+      color: parsed.data.color,
+    })
+    .eq("id", projectId);
+
+  if (error) {
+    return { error: error.message };
+  }
+
+  revalidatePath("/projects");
+  return { success: true };
+}
+
+export async function archiveProject(projectId: string) {
+  const supabase = await createClient();
+
+  const { error } = await supabase
+    .from("projects")
+    .update({ is_archived: true })
+    .eq("id", projectId);
+
+  if (error) {
+    return { error: error.message };
+  }
+
+  revalidatePath("/projects");
+  return { success: true };
+}
+
+export async function deleteProject(projectId: string) {
+  const supabase = await createClient();
+
+  const { error } = await supabase
+    .from("projects")
+    .delete()
+    .eq("id", projectId);
+
+  if (error) {
+    return { error: error.message };
+  }
+
+  revalidatePath("/projects");
+  return { success: true };
+}
