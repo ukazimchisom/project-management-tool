@@ -20,3 +20,21 @@ export async function getCurrentUserTeam() {
 
   return data;
 }
+
+export async function getTeamProjects(teamId: string) {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("projects")
+    .select("*")
+    .eq("team_id", teamId)
+    .eq("is_archived", false)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("getTeamProjects error:", error.message);
+    return [];
+  }
+
+  return data;
+}
