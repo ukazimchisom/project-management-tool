@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getOrCreateBoard } from "@/lib/supabase/board-queries";
+import { KanbanBoard } from "@/components/board/kanban-board";
 
 export default async function ProjectDetailPage({
   params,
@@ -37,42 +38,17 @@ export default async function ProjectDetailPage({
             </p>
           </div>
         ) : (
-          <div className="flex gap-4 overflow-x-auto pb-4">
-            {board.columns
-              ?.sort((a, b) => a.position - b.position)
-              .map((column) => (
-                <div
-                  key={column.id}
-                  className="w-72 shrink-0 rounded-xl border border-border bg-card p-3"
-                >
-                  <div className="flex items-center justify-between px-1 mb-3">
-                    <h3 className="text-sm font-semibold text-foreground">
-                      {column.name}
-                    </h3>
-                    <span className="text-xs text-muted-foreground">
-                      {column.tasks?.length ?? 0}
-                    </span>
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    {column.tasks
-                      ?.sort((a, b) => a.position - b.position)
-                      .map((task) => (
-                        <div
-                          key={task.id}
-                          className="rounded-lg border border-border bg-background p-3 text-sm text-foreground"
-                        >
-                          {task.title}
-                        </div>
-                      ))}
-                    {(!column.tasks || column.tasks.length === 0) && (
-                      <p className="text-xs text-muted-foreground px-1 py-2">
-                        No tasks yet.
-                      </p>
-                    )}
-                  </div>
-                </div>
-              ))}
-          </div>
+          <KanbanBoard
+            projectId={projectId}
+            initialColumns={(board.columns ?? [])
+              .sort((a, b) => a.position - b.position)
+              .map((col) => ({
+                ...col,
+                tasks: (col.tasks ?? []).sort(
+                  (a, b) => a.position - b.position,
+                ),
+              }))}
+          />
         )}
       </div>
     </main>
