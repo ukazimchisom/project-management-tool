@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getOrCreateBoard } from "@/lib/supabase/board-queries";
 import { KanbanBoard } from "@/components/board/kanban-board";
+import { getTeamMembers } from "@/lib/supabase/team-queries";
+import { getCurrentUserTeam } from "@/lib/supabase/queries";
 
 export default async function ProjectDetailPage({
   params,
@@ -22,6 +24,11 @@ export default async function ProjectDetailPage({
   }
 
   const board = await getOrCreateBoard(projectId);
+
+  const membership = await getCurrentUserTeam();
+  const teamMembers = membership
+    ? await getTeamMembers(membership.team_id)
+    : [];
 
   return (
     <main className="p-8">
@@ -48,6 +55,7 @@ export default async function ProjectDetailPage({
                   (a, b) => a.position - b.position,
                 ),
               }))}
+            teamMembers={teamMembers}
           />
         )}
       </div>

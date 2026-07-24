@@ -22,6 +22,8 @@ import {
   reorderTasks,
 } from "@/app/(app)/projects/[projectId]/board/task-actions";
 import type { Tables } from "@/lib/database.types";
+import { TaskDetailSheet } from "./task-detail-sheet";
+import type { getTeamMembers } from "@/lib/supabase/team-queries";
 
 type Task = Tables<"tasks">;
 type Column = Tables<"columns"> & { tasks: Task[] };
@@ -29,12 +31,18 @@ type Column = Tables<"columns"> & { tasks: Task[] };
 type KanbanBoardProps = {
   projectId: string;
   initialColumns: Column[];
+  teamMembers: Awaited<ReturnType<typeof getTeamMembers>>;
 };
 
-export function KanbanBoard({ projectId, initialColumns }: KanbanBoardProps) {
+export function KanbanBoard({
+  projectId,
+  initialColumns,
+  teamMembers,
+}: KanbanBoardProps) {
   const [columns, setColumns] = useState(initialColumns);
   const [activeTask, setActiveTask] = useState<Task | null>(null);
   const queryClient = useQueryClient();
+  const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -159,26 +167,47 @@ export function KanbanBoard({ projectId, initialColumns }: KanbanBoardProps) {
   }
 
   return (
-    <DndContext
-      id="kanban-board"
-      sensors={sensors}
-      collisionDetection={closestCorners}
-      onDragStart={handleDragStart}
-      onDragEnd={handleDragEnd}
-    >
-      <div className="flex items-start gap-4 overflow-x-auto pb-4">
-        {columns.map((column) => (
-          <BoardColumn
-            key={column.id}
-            column={column}
-            onCreateTask={handleCreateTask}
-          />
-        ))}
-      </div>
+    <>
+      <DndContext
+        id="kanban-board"
+        sensors={sensors}
+        collisionDetection={closestCorners}
+        onDragStart={handleDragStart}
+        onDragEnd={handleDragEnd}
+      >
+        <div className="flex items-start gap-4 overflow-x-auto pb-4">
+          {columns.map((column) => (
+            <BoardColumn
+              key={column.id}
+              column={column}
+              onCreateTask={handleCreateTask}
+              onTaskClick={setSelectedTaskId}
+            />
+          ))}
+        </div>
 
-      <DragOverlay>
-        {activeTask ? <TaskCard task={activeTask} /> : null}
-      </DragOverlay>
-    </DndContext>
+        <DragOverlay>
+          {activeTask ? <TaskCard task={activeTask} /> : null}
+        </DragOverlay>
+      </DndContext>
+      <TaskDetailSheet
+        taskId={selectedTaskId}
+        onOpenChange={(open) => !open && setSelectedTaskId(null)}
+        teamMembers={teamMembers}
+        onTaskUpdated={(updatedTask) => {
+      
+          setColumns((prev) => {
+            const next = prev.map((col) => ({
+              ...col,
+              tasks: col.tasks.map((t) =>
+                t.id === updatedTask.id ? { ...t, ...updatedTask } : t,
+              ),
+            }));
+            
+            return next;
+          });
+        }}
+      />
+    </>
   );
 }

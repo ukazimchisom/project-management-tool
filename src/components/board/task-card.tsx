@@ -16,7 +16,13 @@ const priorityStyles: Record<Task["priority"], string> = {
   urgent: "bg-destructive/10 text-destructive",
 };
 
-export function TaskCard({ task }: { task: Task }) {
+export function TaskCard({
+  task,
+  onClick,
+}: {
+  task: Task;
+  onClick?: () => void;
+}) {
   const {
     attributes,
     listeners,
@@ -37,6 +43,7 @@ export function TaskCard({ task }: { task: Task }) {
       style={style}
       {...attributes}
       {...listeners}
+      onClick={onClick}
       className={cn(
         "cursor-grab rounded-lg border border-border bg-background p-3 text-sm shadow-xs active:cursor-grabbing",
         isDragging && "opacity-40",
@@ -50,7 +57,7 @@ export function TaskCard({ task }: { task: Task }) {
         {task.due_date && (
           <span className="flex items-center gap-1 text-xs text-muted-foreground">
             <Calendar className="size-3" />
-            {new Date(task.due_date).toLocaleDateString(undefined, {
+            {new Date(task.due_date).toLocaleDateString("en-US", {
               month: "short",
               day: "numeric",
             })}

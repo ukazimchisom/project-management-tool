@@ -132,3 +132,127 @@ export async function reorderTasks(formData: {
 
   return { success: true };
 }
+
+export async function getTaskDetail(taskId: string) {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("tasks")
+    .select(
+      `
+      *,
+      assignee:profiles!tasks_assignee_id_fkey ( id, full_name, email, avatar_url ),
+      task_comments (
+        id,
+        content,
+        created_at,
+        user_id,
+        author:profiles ( id, full_name, avatar_url )
+      )
+    `,
+    )
+    .eq("id", taskId)
+    .order("created_at", { referencedTable: "task_comments", ascending: true })
+    .single();
+
+  if (error) {
+    console.error("getTaskDetail error:", error.message);
+    return null;
+  }
+
+  return data;
+}
+
+const updateTaskSchema = z.object({
+  taskId: z.string().uuid(),
+  title: z.string().min(1).max(200).optional(),
+  description: z.string().max(2000).nullable().optional(),
+  priority: z.enum(["low", "medium", "high", "urgent"]).optional(),
+  assigneeId: z.string().uuid().nullable().optional(),
+  dueDate: z.string().nullable().optional(),
+});
+
+export async function updateTask(formData: {
+  taskId: string;
+  title?: string;
+  description?: string | null;
+  priority?: "low" | "medium" | "high" | "urgent";
+  assigneeId?: string | null;
+  dueDate?: string | null;
+}) {
+  const parsed = updateTaskSchema.safeParse(formData);
+
+  if (!parsed.success) {
+    return { error: "Invalid task update data" };
+  }
+
+  const supabase = await createClient();
+  const { taskId, ...rest } = parsed.data;
+
+  const updatePayload: Record<string, unknown> = {};
+  if (rest.title !== undefined) updatePayload.title = rest.title;
+  if (rest.description !== undefined)
+    updatePayload.description = rest.description;
+  if (rest.priority !== undefined) updatePayload.priority = rest.priority;
+  if (rest.assigneeId !== undefined)
+    updatePayload.assignee_id = rest.assigneeId;
+  if (rest.dueDate !== undefined) updatePayload.due_date = rest.dueDate;
+
+  const { data, error, count } = await supabase
+    .from("tasks")
+    .update(updatePayload)
+    .eq("id", taskId)
+    .select();
+
+  if (error) {
+    return { error: error.message };
+  }
+
+  if (!data || data.length === 0) {
+    return { error: "Update did not affect any rows — check permissions." };
+  }
+
+  return { success: true };
+}
+
+const addCommentSchema = z.object({
+  taskId: z.string().uuid(),
+  content: z.string().min(1, "Comment cannot be empty").max(1000),
+});
+
+export async function addComment(formData: {
+  taskId: string;
+  content: string;
+}) {
+  const parsed = addCommentSchema.safeParse(formData);
+
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Invalid comment" };
+  }
+
+  const supabase = await createClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return { error: "You must be logged in." };
+  }
+
+  const { data, error } = await supabase
+    .from("task_comments")
+    .insert({
+      task_id: parsed.data.taskId,
+      user_id: user.id,
+      content: parsed.data.content,
+    })
+    .select("*, author:profiles(id, full_name, avatar_url)")
+    .single();
+
+  if (error) {
+    return { error: error.message };
+  }
+
+  return { success: true, comment: data };
+}

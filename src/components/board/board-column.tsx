@@ -18,9 +18,14 @@ type Column = Tables<"columns"> & { tasks: Task[] };
 type BoardColumnProps = {
   column: Column;
   onCreateTask: (columnId: string, title: string) => void;
+  onTaskClick: (taskId: string) => void;
 };
 
-export function BoardColumn({ column, onCreateTask }: BoardColumnProps) {
+export function BoardColumn({
+  column,
+  onCreateTask,
+  onTaskClick,
+}: BoardColumnProps) {
   const [isAdding, setIsAdding] = useState(false);
   const [title, setTitle] = useState("");
 
@@ -52,7 +57,11 @@ export function BoardColumn({ column, onCreateTask }: BoardColumnProps) {
           strategy={verticalListSortingStrategy}
         >
           {column.tasks.map((task) => (
-            <TaskCard key={task.id} task={task} />
+            <TaskCard
+              key={task.id}
+              task={task}
+              onClick={() => onTaskClick(task.id)}
+            />
           ))}
         </SortableContext>
 
