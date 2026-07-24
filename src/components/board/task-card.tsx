@@ -4,17 +4,10 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { Calendar } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
+import { cn, getPriorityStyle, formatDueDate } from "@/lib/utils";
 import type { Tables } from "@/lib/database.types";
 
 type Task = Tables<"tasks">;
-
-const priorityStyles: Record<Task["priority"], string> = {
-  low: "bg-muted text-muted-foreground",
-  medium: "bg-secondary text-secondary-foreground",
-  high: "bg-orange-100 text-orange-700",
-  urgent: "bg-destructive/10 text-destructive",
-};
 
 export function TaskCard({
   task,
@@ -51,16 +44,13 @@ export function TaskCard({
     >
       <p className="font-medium text-foreground">{task.title}</p>
       <div className="mt-2 flex items-center gap-2">
-        <Badge className={cn("text-xs", priorityStyles[task.priority])}>
+        <Badge className={cn("text-xs", getPriorityStyle(task.priority))}>
           {task.priority}
         </Badge>
         {task.due_date && (
           <span className="flex items-center gap-1 text-xs text-muted-foreground">
             <Calendar className="size-3" />
-            {new Date(task.due_date).toLocaleDateString("en-US", {
-              month: "short",
-              day: "numeric",
-            })}
+            {formatDueDate(task.due_date)}
           </span>
         )}
       </div>

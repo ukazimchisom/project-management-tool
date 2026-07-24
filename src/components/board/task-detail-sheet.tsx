@@ -26,7 +26,7 @@ import {
 } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { CalendarIcon } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, toLocalDateString } from "@/lib/utils";
 import {
   getTaskDetail,
   updateTask,
@@ -34,13 +34,6 @@ import {
 } from "@/app/(app)/projects/[projectId]/board/task-actions";
 import type { getTeamMembers } from "@/lib/supabase/team-queries";
 import { toast } from "sonner";
-
-function toLocalDateString(date: Date): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
 
 type TeamMembers = Awaited<ReturnType<typeof getTeamMembers>>;
 
