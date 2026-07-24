@@ -33,6 +33,7 @@ import {
   addComment,
 } from "@/app/(app)/projects/[projectId]/board/task-actions";
 import type { getTeamMembers } from "@/lib/supabase/team-queries";
+import { toast } from "sonner";
 
 function toLocalDateString(date: Date): string {
   const year = date.getFullYear();
@@ -107,6 +108,7 @@ export function TaskDetailSheet({
     if (result.success) {
       setCommentText("");
       queryClient.invalidateQueries({ queryKey: ["task", taskId] });
+      toast.success("Comment added");
     }
   }
 

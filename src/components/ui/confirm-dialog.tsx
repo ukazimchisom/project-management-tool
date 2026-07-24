@@ -10,6 +10,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 
 type ConfirmDialogProps = {
   open: boolean;
@@ -41,9 +42,11 @@ export function ConfirmDialog({
 
     if (result?.error) {
       setError(result.error);
+      toast.error(result.error);
       return;
     }
 
+    toast.success(`${confirmLabel} successful`);
     onOpenChange(false);
   }
 

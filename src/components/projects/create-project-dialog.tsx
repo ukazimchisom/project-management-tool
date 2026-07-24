@@ -28,6 +28,7 @@ import {
   type CreateProjectInput,
 } from "@/lib/validations/project";
 import { createProject } from "@/app/(app)/projects/actions";
+import { toast } from "sonner";
 
 export function CreateProjectDialog() {
   const [open, setOpen] = useState(false);
@@ -56,9 +57,11 @@ export function CreateProjectDialog() {
 
     if (result?.error) {
       setServerError(result.error);
+      toast.error(result.error);
       return;
     }
 
+    toast.success("Project created");
     reset();
     setOpen(false);
   }
