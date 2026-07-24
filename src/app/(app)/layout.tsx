@@ -25,7 +25,10 @@ export default async function AppLayout({
 
   return (
     <div className="flex min-h-screen bg-background">
-      <Sidebar teamName={membership.teams?.name ?? "Workspace"} />
+      <Sidebar
+        teamName={membership.teams?.name ?? "Workspace"}
+        teamId={membership.team_id}
+      />
       <div className="flex-1">{children}</div>
     </div>
   );

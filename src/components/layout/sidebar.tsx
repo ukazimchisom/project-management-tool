@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { logout } from "@/lib/supabase/actions";
+import { GlobalSearch } from "@/components/search/global-search";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -24,7 +25,13 @@ const navItems = [
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 
-export function Sidebar({ teamName }: { teamName: string }) {
+export function Sidebar({
+  teamName,
+  teamId,
+}: {
+  teamName: string;
+  teamId: string;
+}) {
   const pathname = usePathname();
 
   return (
@@ -33,6 +40,10 @@ export function Sidebar({ teamName }: { teamName: string }) {
         <div className="px-2 mb-6">
           <p className="font-bold text-foreground">{teamName}</p>
           <p className="text-xs text-muted-foreground">Enterprise Plan</p>
+        </div>
+
+        <div className="mb-4">
+          <GlobalSearch teamId={teamId} />
         </div>
 
         <nav className="flex flex-col gap-1">
