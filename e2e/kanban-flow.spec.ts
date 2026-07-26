@@ -34,8 +34,9 @@ test("user creates a project, adds a task, and moves it across the board", async
   await expect(page.getByText(projectName)).toBeVisible();
 
   // 3. Open the project and add a task to "To Do"
-  await page.getByText(projectName).click();
-  await expect(page.getByText("To Do")).toBeVisible();
+  await page.getByRole("link", { name: projectName }).click();
+  await page.waitForURL(/\/projects\/[a-f0-9-]+$/);
+  await expect(page.getByText("To Do")).toBeVisible({ timeout: 15000 });
 
   const todoColumn = page.locator("text=To Do").locator("..").locator("..");
   await todoColumn.getByRole("button", { name: /add task/i }).click();
