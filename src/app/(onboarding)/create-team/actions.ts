@@ -28,6 +28,8 @@ export async function createTeam(formData: { name: string }) {
     .select()
     .single();
 
+ 
+
   if (teamError || !team) {
     return { error: teamError?.message ?? "Failed to create team." };
   }
@@ -38,6 +40,8 @@ export async function createTeam(formData: { name: string }) {
     user_id: user.id,
     role: "admin",
   });
+
+ 
 
   if (memberError) {
     return { error: memberError.message };
