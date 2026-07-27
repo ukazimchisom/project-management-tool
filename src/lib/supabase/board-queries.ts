@@ -19,17 +19,23 @@ export async function getOrCreateBoard(projectId: string) {
       project_id,
       columns (
         id,
+        board_id,
         name,
         position,
+        created_at,
         tasks (
-          id,
-          title,
-          description,
-          priority,
-          assignee_id,
-          due_date,
-          position,
-          column_id
+         id,
+  title,
+  description,
+  priority,
+  assignee_id,
+  due_date,
+  position,
+  column_id,
+  project_id,
+  created_by,
+  created_at,
+  updated_at
         )
       )
     `,

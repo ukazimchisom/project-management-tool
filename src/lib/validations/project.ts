@@ -11,7 +11,7 @@ export const projectColors = [
 export const createProjectSchema = z.object({
   name: z.string().min(2, "Project name must be at least 2 characters").max(80),
   description: z.string().max(300).optional(),
-  color: z.enum(projectColors).default("#111111"),
+  color: z.enum(projectColors),
 });
 
 export type CreateProjectInput = z.infer<typeof createProjectSchema>;

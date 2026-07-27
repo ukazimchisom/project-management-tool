@@ -15,7 +15,7 @@ import {
 import { createTeamSchema, type CreateTeamInput } from "@/lib/validations/team";
 import { createTeam } from "./actions";
 
-export default function CreateTeamPage() {
+export function CreateTeamForm() {
   const [serverError, setServerError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 

@@ -2,6 +2,9 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { z } from "zod";
+import type { Database } from "@/lib/database.types";
+
+type TaskUpdate = Database["public"]["Tables"]["tasks"]["Update"];
 
 const createTaskSchema = z.object({
   columnId: z.string().uuid(),
@@ -189,7 +192,7 @@ export async function updateTask(formData: {
   const supabase = await createClient();
   const { taskId, ...rest } = parsed.data;
 
-  const updatePayload: Record<string, unknown> = {};
+  const updatePayload: TaskUpdate = {};
   if (rest.title !== undefined) updatePayload.title = rest.title;
   if (rest.description !== undefined)
     updatePayload.description = rest.description;
@@ -198,7 +201,7 @@ export async function updateTask(formData: {
     updatePayload.assignee_id = rest.assigneeId;
   if (rest.dueDate !== undefined) updatePayload.due_date = rest.dueDate;
 
-  const { data, error, count } = await supabase
+  const { data, error } = await supabase
     .from("tasks")
     .update(updatePayload)
     .eq("id", taskId)

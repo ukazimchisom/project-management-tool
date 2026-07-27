@@ -14,92 +14,128 @@ export type Database = {
   }
   public: {
     Tables: {
+      boards: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          project_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          project_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          project_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "boards_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      columns: {
+        Row: {
+          board_id: string
+          created_at: string
+          id: string
+          name: string
+          position: number
+        }
+        Insert: {
+          board_id: string
+          created_at?: string
+          id?: string
+          name: string
+          position: number
+        }
+        Update: {
+          board_id?: string
+          created_at?: string
+          id?: string
+          name?: string
+          position?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "columns_board_id_fkey"
+            columns: ["board_id"]
+            isOneToOne: false
+            referencedRelation: "boards"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
-          github_access_token: string | null
-          github_username: string | null
+          created_at: string
+          email: string
+          full_name: string | null
           id: string
-          updated_at: string
         }
         Insert: {
           avatar_url?: string | null
-          github_access_token?: string | null
-          github_username?: string | null
+          created_at?: string
+          email: string
+          full_name?: string | null
           id: string
-          updated_at?: string
         }
         Update: {
           avatar_url?: string | null
-          github_access_token?: string | null
-          github_username?: string | null
+          created_at?: string
+          email?: string
+          full_name?: string | null
           id?: string
-          updated_at?: string
         }
         Relationships: []
       }
-      pull_requests: {
+      projects: {
         Row: {
-          author_avatar_url: string | null
-          author_username: string
+          color: string
           created_at: string
-          github_closed_at: string | null
-          github_created_at: string
-          github_merged_at: string | null
-          github_pr_id: number
+          created_by: string
+          description: string | null
           id: string
-          number: number
-          repository_id: string
-          review_time_hours: number | null
-          status: string
+          is_archived: boolean
+          name: string
           team_id: string
-          title: string
           updated_at: string
         }
         Insert: {
-          author_avatar_url?: string | null
-          author_username: string
+          color?: string
           created_at?: string
-          github_closed_at?: string | null
-          github_created_at: string
-          github_merged_at?: string | null
-          github_pr_id: number
+          created_by: string
+          description?: string | null
           id?: string
-          number: number
-          repository_id: string
-          review_time_hours?: number | null
-          status?: string
+          is_archived?: boolean
+          name: string
           team_id: string
-          title: string
           updated_at?: string
         }
         Update: {
-          author_avatar_url?: string | null
-          author_username?: string
+          color?: string
           created_at?: string
-          github_closed_at?: string | null
-          github_created_at?: string
-          github_merged_at?: string | null
-          github_pr_id?: number
+          created_by?: string
+          description?: string | null
           id?: string
-          number?: number
-          repository_id?: string
-          review_time_hours?: number | null
-          status?: string
+          is_archived?: boolean
+          name?: string
           team_id?: string
-          title?: string
           updated_at?: string
         }
         Relationships: [
           {
-            foreignKeyName: "pull_requests_repository_id_fkey"
-            columns: ["repository_id"]
-            isOneToOne: false
-            referencedRelation: "repositories"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "pull_requests_team_id_fkey"
+            foreignKeyName: "projects_team_id_fkey"
             columns: ["team_id"]
             isOneToOne: false
             referencedRelation: "teams"
@@ -107,74 +143,133 @@ export type Database = {
           },
         ]
       }
-      repositories: {
+      task_comments: {
         Row: {
+          content: string
           created_at: string
-          full_name: string
-          github_repo_id: number
           id: string
-          is_private: boolean
-          name: string
-          owner: string
-          team_id: string
+          task_id: string
+          user_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          task_id: string
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          task_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "task_comments_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "tasks"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "task_comments_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tasks: {
+        Row: {
+          assignee_id: string | null
+          column_id: string
+          created_at: string
+          created_by: string
+          description: string | null
+          due_date: string | null
+          id: string
+          position: number
+          priority: Database["public"]["Enums"]["task_priority"]
+          project_id: string
+          title: string
           updated_at: string
         }
         Insert: {
+          assignee_id?: string | null
+          column_id: string
           created_at?: string
-          full_name: string
-          github_repo_id: number
+          created_by: string
+          description?: string | null
+          due_date?: string | null
           id?: string
-          is_private?: boolean
-          name: string
-          owner: string
-          team_id: string
+          position: number
+          priority?: Database["public"]["Enums"]["task_priority"]
+          project_id: string
+          title: string
           updated_at?: string
         }
         Update: {
+          assignee_id?: string | null
+          column_id?: string
           created_at?: string
-          full_name?: string
-          github_repo_id?: number
+          created_by?: string
+          description?: string | null
+          due_date?: string | null
           id?: string
-          is_private?: boolean
-          name?: string
-          owner?: string
-          team_id?: string
+          position?: number
+          priority?: Database["public"]["Enums"]["task_priority"]
+          project_id?: string
+          title?: string
           updated_at?: string
         }
         Relationships: [
           {
-            foreignKeyName: "repositories_team_id_fkey"
-            columns: ["team_id"]
+            foreignKeyName: "tasks_assignee_id_fkey"
+            columns: ["assignee_id"]
             isOneToOne: false
-            referencedRelation: "teams"
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tasks_column_id_fkey"
+            columns: ["column_id"]
+            isOneToOne: false
+            referencedRelation: "columns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tasks_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
             referencedColumns: ["id"]
           },
         ]
       }
       team_members: {
         Row: {
-          avatar_url: string | null
           created_at: string
-          display_name: string | null
-          github_username: string
           id: string
+          role: Database["public"]["Enums"]["team_role"]
           team_id: string
+          user_id: string
         }
         Insert: {
-          avatar_url?: string | null
           created_at?: string
-          display_name?: string | null
-          github_username: string
           id?: string
+          role?: Database["public"]["Enums"]["team_role"]
           team_id: string
+          user_id: string
         }
         Update: {
-          avatar_url?: string | null
           created_at?: string
-          display_name?: string | null
-          github_username?: string
           id?: string
+          role?: Database["public"]["Enums"]["team_role"]
           team_id?: string
+          user_id?: string
         }
         Relationships: [
           {
@@ -184,29 +279,33 @@ export type Database = {
             referencedRelation: "teams"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "team_members_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       teams: {
         Row: {
           created_at: string
+          created_by: string
           id: string
-          manager_id: string
           name: string
-          updated_at: string
         }
         Insert: {
           created_at?: string
+          created_by: string
           id?: string
-          manager_id: string
           name: string
-          updated_at?: string
         }
         Update: {
           created_at?: string
+          created_by?: string
           id?: string
-          manager_id?: string
           name?: string
-          updated_at?: string
         }
         Relationships: []
       }
@@ -215,10 +314,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      debug_auth_uid: { Args: never; Returns: string }
+      is_team_member: { Args: { _team_id: string }; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      task_priority: "low" | "medium" | "high" | "urgent"
+      team_role: "admin" | "member" | "viewer"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -345,6 +446,9 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      task_priority: ["low", "medium", "high", "urgent"],
+      team_role: ["admin", "member", "viewer"],
+    },
   },
 } as const

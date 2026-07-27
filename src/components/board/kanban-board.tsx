@@ -13,7 +13,7 @@ import {
   type DragStartEvent,
 } from "@dnd-kit/core";
 import { arrayMove } from "@dnd-kit/sortable";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { BoardColumn } from "./board-column";
 import { TaskCard } from "./task-card";
 import {
@@ -41,7 +41,6 @@ export function KanbanBoard({
 }: KanbanBoardProps) {
   const [columns, setColumns] = useState(initialColumns);
   const [activeTask, setActiveTask] = useState<Task | null>(null);
-  const queryClient = useQueryClient();
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
 
   const sensors = useSensors(
@@ -195,7 +194,6 @@ export function KanbanBoard({
         onOpenChange={(open) => !open && setSelectedTaskId(null)}
         teamMembers={teamMembers}
         onTaskUpdated={(updatedTask) => {
-      
           setColumns((prev) => {
             const next = prev.map((col) => ({
               ...col,
@@ -203,7 +201,7 @@ export function KanbanBoard({
                 t.id === updatedTask.id ? { ...t, ...updatedTask } : t,
               ),
             }));
-            
+
             return next;
           });
         }}

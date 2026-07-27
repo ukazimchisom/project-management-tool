@@ -26,7 +26,7 @@ export default async function DashboardPage() {
 
   const [stats, myTasks] = teamId
     ? await Promise.all([
-        getDashboardStats(teamId, user!.id),
+        getDashboardStats(teamId),
         getMyTasks(user!.id, teamId),
       ])
     : [null, []];

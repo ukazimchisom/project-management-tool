@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 
-export async function getDashboardStats(teamId: string, userId: string) {
+export async function getDashboardStats(teamId: string) {
   const supabase = await createClient();
 
   const today = new Date().toISOString().split("T")[0];

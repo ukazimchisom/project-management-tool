@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Sheet,
@@ -76,9 +76,11 @@ export function TaskDetailSheet({
     return email.slice(0, 2).toUpperCase();
   }
 
-  async function handleFieldUpdate(fields: Parameters<typeof updateTask>[0]) {
+  async function handleFieldUpdate(
+    fields: Omit<Parameters<typeof updateTask>[0], "taskId">,
+  ) {
     if (!taskId) return;
-    const result = await updateTask({ taskId, ...fields });
+    await updateTask({ taskId, ...fields });
 
     const refreshed = await queryClient.fetchQuery({
       queryKey: ["task", taskId],
